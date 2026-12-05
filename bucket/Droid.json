@@ -1,13 +1,13 @@
 {
-    "version": "1.27.0",
+    "version": "1.28.0",
     "description": "An native software development agents that work everywhere you do.",
     "homepage": "https://factory.ai/",
     "license": "unknown",
     "depends": "ripgrep",
     "architecture": {
         "64bit": {
-            "url": "https://downloads.factory.ai/factory-cli/releases/1.27.0/windows/x64/droid.exe",
-            "hash": "7563e5c029f054e9b906ae5172422c959febb642f075ebcf3854b1514dd0b1ba"
+            "url": "https://downloads.factory.ai/factory-cli/releases/1.28.0/windows/x64/droid.exe",
+            "hash": "8c1a27a4f55fcad7a5a99242a72a1b285df98e9aa3d57cbbd1c74208cd4d63b2"
         }
     },
     "bin": "droid.exe",
