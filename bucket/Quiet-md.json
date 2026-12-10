@@ -1,5 +1,5 @@
 {
-    "version": "0.2.6",
+    "version": "0.2.7",
     "description": "Native notes app and rich-text editor built with Rust + GPUI: local folders, self-formatting Markdown and notes with an embedded whiteboard.",
     "homepage": "https://quiet.md",
     "license": "MIT",
@@ -7,8 +7,8 @@
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.6/quiet-md-0.2.6-windows-x64-setup.exe",
-            "hash": "ccfa1177d5f82c1130a122b5c3a8251ea8d38db18395432634081f026d9067e8"
+            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.7/quiet-md-0.2.7-windows-x64-setup.exe",
+            "hash": "47107a4f7f97cd6cfb894a1d103d7e2bff830a9375f21a915409ffb943e797d1"
         }
     },
     "bin": "quiet_md.exe",
