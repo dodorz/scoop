@@ -16,7 +16,7 @@ def main():
     results_dir = Path(sys.argv[1])
     output = Path(sys.argv[2])
     records = []
-    for path in sorted(results_dir.glob("results-*.json")):
+    for path in sorted(results_dir.rglob("results-*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError) as error:
@@ -24,6 +24,8 @@ def main():
             return 1
         if isinstance(data, list):
             records.extend(data)
+        elif isinstance(data, dict):
+            records.append(data)
 
     failures = [r for r in records if r.get("status") != "pass"]
     lines = [
