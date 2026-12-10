@@ -87,16 +87,16 @@ jobs:
           foreach ($name in ($names | Sort-Object -Unique)) {
             $path = Join-Path 'bucket' "$name.json"
             if (-not (Test-Path $path)) {
-              Write-Host "Skip $name: manifest not found."
+              Write-Host "Skip ${name}: manifest not found."
               continue
             }
             if ($name -in $skip) {
-              Write-Host "Skip $name: listed in ci/install-check-skip.txt."
+              Write-Host "Skip ${name}: listed in ci/install-check-skip.txt."
               continue
             }
             $json = Get-Content -Raw -Path $path | ConvertFrom-Json
             if ($json.architecture -and -not $json.architecture.PSObject.Properties['64bit'] -and -not $json.url) {
-              Write-Host "Skip $name: no 64bit package to install on this runner."
+              Write-Host "Skip ${name}: no 64bit package to install on this runner."
               continue
             }
             $selected += $name
