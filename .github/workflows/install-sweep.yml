@@ -105,6 +105,15 @@ jobs:
                 $manifestPath = Join-Path $workspace "bucket\$app.json"
                 & scoop install $manifestPath *>&1 | Out-File -FilePath $log -Encoding utf8
                 $code = $LASTEXITCODE
+                if ($code -ne 0) {
+                  $appDir = Join-Path $env:USERPROFILE "scoop\apps\$app\current"
+                  if (Test-Path $appDir) {
+                    Get-ChildItem -LiteralPath $appDir -Recurse -File -Force -ErrorAction SilentlyContinue |
+                      ForEach-Object { $_.FullName.Substring($appDir.Length + 1) } |
+                      Select-Object -First 500 |
+                      Out-File -FilePath "$log.files" -Encoding utf8
+                  }
+                }
                 if ($code -eq 0) {
                   & scoop uninstall -p $app *>&1 | Out-File -FilePath $log -Append -Encoding utf8
                   Remove-Item -LiteralPath (Join-Path $env:USERPROFILE "scoop\apps\$app") -Recurse -Force -ErrorAction SilentlyContinue
