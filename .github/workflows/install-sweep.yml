@@ -1,0 +1,230 @@
+name: Weekly install sweep
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Number of parallel shards'
+        required: false
+        default: '12'
+        type: string
+      manifests:
+        description: 'Optional comma-separated manifest names to check'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: install-sweep
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Build shards
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.split.outputs.shards }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Split manifests
+        id: split
+        env:
+          SHARDS: ${{ inputs.shards || 12 }}
+          ONLY: ${{ inputs.manifests }}
+        run: |
+          args=(--shards "$SHARDS")
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          echo "shards=$(python3 ci/install-sweep.py "${args[@]}")" >> "$GITHUB_OUTPUT"
+
+  sweep:
+    name: Shard ${{ matrix.shard.index }}
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.shards) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+            Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+          }
+          $shim = Join-Path $env:USERPROFILE 'scoop\shims'
+          $env:PATH = "$shim;$env:PATH"
+          Add-Content -Path $env:GITHUB_PATH -Value $shim -Encoding utf8
+          scoop --version
+
+      - name: Add extras bucket
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          scoop bucket add extras
+          scoop bucket list
+
+      - name: Check shard
+        shell: pwsh
+        env:
+          SHARD_INDEX: ${{ matrix.shard.index }}
+          SHARD_MANIFESTS: ${{ toJSON(matrix.shard.manifests) }}
+          PER_APP_TIMEOUT: '900'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $workspace = $env:GITHUB_WORKSPACE
+          $index = $env:SHARD_INDEX
+          $timeout = [int]$env:PER_APP_TIMEOUT
+          New-Item -ItemType Directory -Force -Path 'sweep-results' | Out-Null
+          $manifests = @($env:SHARD_MANIFESTS | ConvertFrom-Json)
+          $results = @()
+
+          foreach ($entry in $manifests) {
+            $app = $entry.name
+            $mode = $entry.mode
+            $log = Join-Path $workspace "sweep-results/$app.log"
+
+            $job = Start-Job -ArgumentList $app, $mode, $workspace, $log -ScriptBlock {
+              param($app, $mode, $workspace, $log)
+              Set-Location $workspace
+              $ErrorActionPreference = 'Continue'
+
+              if ($mode -eq 'install') {
+                $manifestPath = Join-Path $workspace "bucket\$app.json"
+                & scoop install $manifestPath *>&1 | Out-File -FilePath $log -Encoding utf8
+                $code = $LASTEXITCODE
+                if ($code -eq 0) {
+                  & scoop uninstall -p $app *>&1 | Out-File -FilePath $log -Append -Encoding utf8
+                  Remove-Item -LiteralPath (Join-Path $env:USERPROFILE "scoop\apps\$app") -Recurse -Force -ErrorAction SilentlyContinue
+                }
+              } else {
+                try {
+                  $json = Get-Content -Raw -Path (Join-Path $workspace "bucket\$app.json") | ConvertFrom-Json
+                  $archProp = $json.PSObject.Properties['architecture']
+                  if ($archProp -and $archProp.Value.PSObject.Properties['64bit']) {
+                    $arch = $archProp.Value.PSObject.Properties['64bit'].Value
+                  } else {
+                    $arch = $json
+                  }
+                  $url = [string]$arch.url
+                  if (-not $url) { throw 'no 64bit url found in manifest' }
+                  $url = ($url -split '#')[0]
+                  $tmp = Join-Path $env:TEMP "sweep-$app-$(Get-Random).bin"
+
+                  & curl.exe -fL --retry 2 --max-time 840 -o $tmp $url *>&1 | Out-File -FilePath $log -Encoding utf8
+                  if ($LASTEXITCODE -ne 0) { throw "download failed with exit $LASTEXITCODE" }
+
+                  $hashProp = $arch.PSObject.Properties['hash']
+                  if ($hashProp -and $hashProp.Value -is [string] -and $hashProp.Value) {
+                    $spec = $hashProp.Value
+                    if ($spec -match '^([a-zA-Z0-9]+):(.+)$') {
+                      $algorithm = $matches[1].ToUpperInvariant()
+                      if ($algorithm -notin @('MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512')) {
+                        throw "unsupported hash algorithm $algorithm"
+                      }
+                      $expected = $matches[2].ToLowerInvariant()
+                      $actual = (Get-FileHash -Algorithm $algorithm -LiteralPath $tmp).Hash.ToLowerInvariant()
+                    } else {
+                      $expected = $spec.ToLowerInvariant()
+                      $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $tmp).Hash.ToLowerInvariant()
+                    }
+                    if ($actual -ne $expected) {
+                      throw "hash mismatch: expected $expected, got $actual"
+                    }
+                  } else {
+                    'hash rule not evaluated (dynamic hash source)' | Out-File -FilePath $log -Append -Encoding utf8
+                  }
+
+                  Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+                  $code = 0
+                } catch {
+                  $_ | Out-File -FilePath $log -Append -Encoding utf8
+                  $code = 1
+                }
+              }
+              return $code
+            }
+
+            if (Wait-Job $job -Timeout $timeout) {
+              $code = Receive-Job $job
+              $status = if ($code -eq 0) { 'pass' } else { 'fail' }
+              $detail = if ($code -eq 0) { 'ok' } else { "exit code $code" }
+            } else {
+              Stop-Job $job
+              $status = 'timeout'
+              $detail = "timed out after $timeout seconds"
+              Add-Content -Path $log -Value $detail -Encoding utf8
+            }
+            Remove-Job $job -Force
+            Write-Host "$app ($mode): $status"
+
+            $results += [pscustomobject]@{
+              manifest = $app
+              mode = $mode
+              status = $status
+              detail = $detail
+              log = "sweep-results/$app.log"
+            }
+          }
+
+          $results | ConvertTo-Json -Depth 5 | Set-Content -Path "sweep-results/results-$index.json" -Encoding utf8
+
+      - name: Upload shard results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sweep-results-${{ matrix.shard.index }}
+          path: sweep-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Report
+    needs: sweep
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Download shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sweep-results-*
+          path: sweep-results
+          merge-multiple: true
+
+      - name: Summarize and report
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 ci/install-sweep-report.py sweep-results summary.md
+          code=$?
+          set -e
+
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$code" -eq 2 ]; then
+            title='Install sweep failures'
+            number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file summary.md
+            else
+              gh issue create --title "$title" --body-file summary.md
+            fi
+          fi
+          exit "$code"
