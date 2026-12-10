@@ -50,8 +50,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          scoop bucket rm dodo -ErrorAction SilentlyContinue
-          scoop bucket add dodo "$env:GITHUB_WORKSPACE"
+          # Dependencies may live in the extras bucket. The manifests under test
+          # are installed directly from their local .json files.
           scoop bucket add extras
           scoop bucket list
 
@@ -125,7 +125,8 @@ jobs:
               $ErrorActionPreference = 'Continue'
               $log = Join-Path $workspace "install-check/$app.log"
 
-              & scoop install "dodo/$app" *>&1 | Out-File -FilePath $log -Encoding utf8
+              $manifestPath = Join-Path $workspace "bucket\$app.json"
+              & scoop install $manifestPath *>&1 | Out-File -FilePath $log -Encoding utf8
               $code = $LASTEXITCODE
 
               if ($code -eq 0) {
