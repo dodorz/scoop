@@ -119,14 +119,18 @@ jobs:
                     $arch = $json
                   }
                   $url = [string]$arch.url
-                  if (-not $url) { throw 'no 64bit url found in manifest' }
+                  $hashProp = $arch.PSObject.Properties['hash']
+                  if (-not $url) {
+                    $url = [string]$json.url
+                    $hashProp = $json.PSObject.Properties['hash']
+                  }
+                  if (-not $url) { throw 'no url found in manifest' }
                   $url = ($url -split '#')[0]
                   $tmp = Join-Path $env:TEMP "sweep-$app-$(Get-Random).bin"
 
                   & curl.exe -fL --retry 2 --max-time 840 -o $tmp $url *>&1 | Out-File -FilePath $log -Encoding utf8
                   if ($LASTEXITCODE -ne 0) { throw "download failed with exit $LASTEXITCODE" }
 
-                  $hashProp = $arch.PSObject.Properties['hash']
                   if ($hashProp -and $hashProp.Value -is [string] -and $hashProp.Value) {
                     $spec = $hashProp.Value
                     if ($spec -match '^([a-zA-Z0-9]+):(.+)$') {
