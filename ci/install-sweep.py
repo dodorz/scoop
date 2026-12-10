@@ -16,6 +16,16 @@ INSTALL_KEYS = {
 }
 
 
+def has_install_logic(value):
+    if isinstance(value, dict):
+        if INSTALL_KEYS & value.keys():
+            return True
+        return any(has_install_logic(child) for child in value.values())
+    if isinstance(value, list):
+        return any(has_install_logic(child) for child in value)
+    return False
+
+
 def load_skip(path):
     if not path.exists():
         return set()
@@ -49,7 +59,7 @@ def main():
         except json.JSONDecodeError:
             mode = "install"  # let the runner report the parse failure
         else:
-            mode = "install" if INSTALL_KEYS & data.keys() else "download"
+            mode = "install" if has_install_logic(data) else "download"
         index = int(hashlib.sha256(name.encode()).hexdigest()[:8], 16) % len(shards)
         shards[index].append({"name": name, "mode": mode})
 
