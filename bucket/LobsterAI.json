@@ -9,8 +9,11 @@
             "hash": "a179229f8b8dcba80ba2581c459c7a22d1a8b290791adbdb62352afc9b2e42b5",
             "installer": {
                 "script": [
-                    "Expand-7ZipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
-                    "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+                    "$payload = Get-ChildItem -LiteralPath $dir -Recurse -Filter 'app-64.7z' | Select-Object -First 1",
+                    "if (!$payload) { abort 'LobsterAI application payload (app-64.7z) was not found.' }",
+                    "Expand-7ZipArchive $payload.FullName $dir -Removal",
+                    "Remove-Item (Split-Path $payload.FullName) -Recurse -Force -ErrorAction SilentlyContinue",
+                    "Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -like '$*' -or $_.Name -like 'Uninstall*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue"
                 ]
             }
         }
