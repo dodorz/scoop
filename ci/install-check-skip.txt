@@ -1,0 +1,4 @@
+# Manifests excluded from the PR trial-install check.
+# One manifest name per line (without .json), blank lines and # comments ignored.
+# Add apps that need administrator rights, a license, interaction, or that
+# cannot be installed on a GitHub-hosted Windows runner.

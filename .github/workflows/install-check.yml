@@ -1,0 +1,200 @@
+name: Install check (changed manifests)
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'bucket/*.json'
+  workflow_dispatch:
+    inputs:
+      manifests:
+        description: 'Comma-separated manifest names to check (without .json)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: install-check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  install-check:
+    name: Trial install
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+            Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+          }
+
+          $shim = Join-Path $env:USERPROFILE 'scoop\shims'
+          $env:PATH = "$shim;$env:PATH"
+          Add-Content -Path $env:GITHUB_PATH -Value $shim -Encoding utf8
+          scoop --version
+
+      - name: Add buckets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          scoop bucket rm dodo -ErrorAction SilentlyContinue
+          scoop bucket add dodo "$env:GITHUB_WORKSPACE"
+          scoop bucket add extras
+          scoop bucket list
+
+      - name: Select manifests
+        shell: pwsh
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          INPUT_MANIFESTS: ${{ inputs.manifests }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path 'install-check' | Out-Null
+
+          $skip = @()
+          $skipFile = 'ci/install-check-skip.txt'
+          if (Test-Path $skipFile) {
+            $skip = @(Get-Content $skipFile |
+              Where-Object { $_ -and -not $_.TrimStart().StartsWith('#') } |
+              ForEach-Object { $_.Trim() })
+          }
+
+          $names = @()
+          if ($env:INPUT_MANIFESTS) {
+            $names = @($env:INPUT_MANIFESTS -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+          } elseif ($env:BASE_REF) {
+            git fetch origin $env:BASE_REF --quiet
+            $diff = git diff --name-only --diff-filter=ACMR "origin/$env:BASE_REF...HEAD" -- 'bucket/*.json'
+            $names = @($diff | ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_) })
+          } else {
+            throw 'No manifests selected (workflow_dispatch requires the manifests input).'
+          }
+
+          $selected = @()
+          foreach ($name in ($names | Sort-Object -Unique)) {
+            $path = Join-Path 'bucket' "$name.json"
+            if (-not (Test-Path $path)) {
+              Write-Host "Skip $name: manifest not found."
+              continue
+            }
+            if ($name -in $skip) {
+              Write-Host "Skip $name: listed in ci/install-check-skip.txt."
+              continue
+            }
+            $json = Get-Content -Raw -Path $path | ConvertFrom-Json
+            if ($json.architecture -and -not $json.architecture.PSObject.Properties['64bit'] -and -not $json.url) {
+              Write-Host "Skip $name: no 64bit package to install on this runner."
+              continue
+            }
+            $selected += $name
+          }
+
+          Set-Content -Path 'install-check/manifests.txt' -Value $selected -Encoding utf8
+          Write-Host "Selected $($selected.Count) manifest(s): $($selected -join ', ')"
+
+      - name: Trial install each manifest
+        shell: pwsh
+        env:
+          PER_APP_TIMEOUT: '900'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $timeout = [int]$env:PER_APP_TIMEOUT
+          $workspace = $env:GITHUB_WORKSPACE
+          $results = @()
+
+          foreach ($app in (Get-Content 'install-check/manifests.txt')) {
+            if (-not $app) { continue }
+            $log = Join-Path $workspace "install-check/$app.log"
+
+            $job = Start-Job -ArgumentList $app, $workspace -ScriptBlock {
+              param($app, $workspace)
+              Set-Location $workspace
+              $ErrorActionPreference = 'Continue'
+              $log = Join-Path $workspace "install-check/$app.log"
+
+              & scoop install "dodo/$app" *>&1 | Out-File -FilePath $log -Encoding utf8
+              $code = $LASTEXITCODE
+
+              if ($code -eq 0) {
+                & scoop uninstall -p $app *>&1 | Out-File -FilePath $log -Append -Encoding utf8
+                Remove-Item -LiteralPath (Join-Path $env:USERPROFILE "scoop\apps\$app") -Recurse -Force -ErrorAction SilentlyContinue
+              }
+              return $code
+            }
+
+            if (Wait-Job $job -Timeout $timeout) {
+              $code = Receive-Job $job
+              $status = if ($code -eq 0) { 'pass' } else { 'fail' }
+              $detail = if ($code -eq 0) { 'installed and removed successfully' } else { "scoop install exited $code" }
+            } else {
+              Stop-Job $job
+              $status = 'timeout'
+              $detail = "timed out after $timeout seconds"
+              Add-Content -Path $log -Value $detail -Encoding utf8
+            }
+            Remove-Job $job -Force
+
+            Write-Host "$app : $status"
+            $results += [pscustomobject]@{
+              manifest = $app
+              status = $status
+              detail = $detail
+              log = "install-check/$app.log"
+            }
+          }
+
+          $results | ConvertTo-Json -Depth 5 | Set-Content -Path 'install-check/results.json' -Encoding utf8
+
+          $md = '# Install check results' + "`n`n" + '| Manifest | Result | Detail |' + "`n" + '| --- | --- | --- |'
+          foreach ($r in $results) {
+            $md += "`n| $($r.manifest) | $($r.status) | $($r.detail) |"
+          }
+          if ($results.Count -eq 0) {
+            $md += "`n| - | skipped | no manifests selected |"
+          }
+          Set-Content -Path 'install-check/summary.md' -Value $md -Encoding utf8
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $md -Encoding utf8
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: install-check-results
+          path: install-check/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Comment on PR
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          if (Test-Path 'install-check/summary.md') {
+            gh pr comment $env:PR_NUMBER --body-file install-check/summary.md
+          }
+
+      - name: Fail if any manifest failed
+        shell: pwsh
+        run: |
+          $results = @(Get-Content 'install-check/results.json' -Raw | ConvertFrom-Json)
+          $bad = @($results | Where-Object { $_.status -ne 'pass' })
+          if ($bad.Count -gt 0) {
+            Write-Error "$($bad.Count) manifest(s) failed the install check: $($bad.manifest -join ', ')"
+            exit 1
+          }
