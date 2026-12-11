@@ -14,10 +14,10 @@
         }
     },
     "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\", \"$dir\\agents\" -Force -Recurse",
-    "bin": "cli-bin\\oxt.exe",
+    "bin": "resources\\cli-bin\\x86_64-pc-windows-msvc\\oxideterm.exe",
     "shortcuts": [
         [
-            "OxideTerm.exe",
+            "oxideterm-native.exe",
             "OxideTerm"
         ]
     ],
