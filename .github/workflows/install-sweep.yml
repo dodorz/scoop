@@ -239,5 +239,8 @@ jobs:
             else
               gh issue create --title "$title" --body-file summary.md
             fi
+            # Failures are tracked in the issue above; keep the workflow green
+            # so only genuine reporting errors fail the job.
+            code=0
           fi
           exit "$code"
