@@ -127,10 +127,10 @@ jobs:
                   } else {
                     $arch = $json
                   }
-                  $url = [string]$arch.url
+                  $url = [string]@($arch.url)[0]
                   $hashProp = $arch.PSObject.Properties['hash']
                   if (-not $url) {
-                    $url = [string]$json.url
+                    $url = [string]@($json.url)[0]
                     $hashProp = $json.PSObject.Properties['hash']
                   }
                   if (-not $url) { throw 'no url found in manifest' }
@@ -140,8 +140,8 @@ jobs:
                   & curl.exe -fL --retry 2 --max-time 840 -o $tmp $url *>&1 | Out-File -FilePath $log -Encoding utf8
                   if ($LASTEXITCODE -ne 0) { throw "download failed with exit $LASTEXITCODE" }
 
-                  if ($hashProp -and $hashProp.Value -is [string] -and $hashProp.Value) {
-                    $spec = $hashProp.Value
+                  if ($hashProp -and @($hashProp.Value)[0] -is [string] -and @($hashProp.Value)[0]) {
+                    $spec = @($hashProp.Value)[0]
                     if ($spec -match '^([a-zA-Z0-9]+):(.+)$') {
                       $algorithm = $matches[1].ToUpperInvariant()
                       if ($algorithm -notin @('MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512')) {
