@@ -1,12 +1,12 @@
 {
-    "version": "0.19.0",
+    "version": "0.19.1",
     "description": "Windows 10's Notepad reverse-engineered and rebuilt in Rust with a Windows 11 look.",
     "homepage": "https://github.com/nikkoxgonzales/RENotepad",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nikkoxgonzales/RENotepad/releases/download/v0.19.0/RENotepad-0.19.0-portable.zip",
-            "hash": "fe555635f4aac75c09c4cf99f4300ae3d32d5fa1b2f6c5642bb294f1ba18f054"
+            "url": "https://github.com/nikkoxgonzales/RENotepad/releases/download/v0.19.1/RENotepad-0.19.1-portable.zip",
+            "hash": "1c7baee0fba79986e467b5c1527ad325110a92744a7fd1154cb953e1f5ef823b"
         }
     },
     "bin": "RENotepad.exe",
