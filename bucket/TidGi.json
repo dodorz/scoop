@@ -2,11 +2,11 @@
     "homepage": "https://github.com/tiddly-gittly/TidGi-Desktop",
     "description": "An auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app",
     "license": "MPL-2.0",
-    "version": "0.14.7",
+    "version": "0.14.8",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.14.7/Install-TidGi-Windows-x64.exe#/dl.7z",
-            "hash": "8f1c6f4174fcd04568b48ace570fd0bfe6bc6802ecfd5094575cd86f6258bde9"
+            "url": "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v0.14.8/Install-TidGi-Windows-x64.exe#/dl.7z",
+            "hash": "2d5165af3c2590e88e5a8c17ab641281f02b2c95509abadb9e6db4b7be91ecb9"
         }
     },
     "installer": {
