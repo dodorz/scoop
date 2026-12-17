@@ -1,15 +1,15 @@
 {
     "homepage": "https://monkeysaudio.com/",
-    "version": "13.51",
+    "version": "13.62",
     "license": "",
     "architecture": {
         "64bit": {
-            "url": "https://monkeysaudio.com/files/MAC_1351_x64.exe#/dl.7z",
-            "hash": "3854d5d93b1cf26924065005b6383c29e5744fddfafafcd05661711265b7568d"
+            "url": "https://monkeysaudio.com/files/MAC_1362_x64.exe#/dl.7z",
+            "hash": "1512a90045d84830f2f95e9cec8d73fb3f10dc4ca4473b42ce868df5f090aac2"
         },
         "32bit": {
-            "url": "https://monkeysaudio.com/files/MAC_1351.exe#/dl.7z",
-            "hash": "7e9e9c8876296289f7b30744b4435f162c01b14ad29a7464dc0be5eeb55ce630"
+            "url": "https://monkeysaudio.com/files/MAC_1362.exe#/dl.7z",
+            "hash": "49f813273dc056724bc96fa12bede813d6367a7929b3373503dd093702a9ccc3"
         }
     },
     "installer": {
