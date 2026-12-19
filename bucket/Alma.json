@@ -1,12 +1,12 @@
 {
-    "version": "0.4.2812",
+    "version": "0.4.2839",
     "description": "Elegant AI Provider Orchestration",
     "homepage": "https://alma.now/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2812/alma-0.4.2812-win-x64.zip",
-            "hash": "sha512:a493a0a90eb3abd5c532fcce4082a95fd49e3de59dbf90a617c5560e91b9c4dfea0c151ded0fbe3eb7af02597c42dcee8f3efe1438b2891fe6c1911cb780ec1e"
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2839/alma-0.4.2839-win-x64.zip",
+            "hash": "sha512:d3fd79e476becfd8f012c34b95f298ee3ab95ec0d447f4a1630dcff633072a7bd13f60ba8acca1f8cb67016b4b8dbdfcb80c0fe5321bc1a844035a38bdd2f56a"
         }
     },
     "shortcuts": [
