@@ -1,16 +1,16 @@
 {
-    "version": "5.7.5",
+    "version": "5.7.6",
     "description": "A simple wake on lan web app written with SvelteKit, Go and PocketBase.",
     "homepage": "https://github.com/seriousm4x/UpSnap",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/seriousm4x/UpSnap/releases/download/5.7.5/UpSnap_5.7.5_windows_amd64.zip",
-            "hash": "88ef4f947dc99698b93c4af47674cac1238807424cf91d09f44015eff7e88a1e"
+            "url": "https://github.com/seriousm4x/UpSnap/releases/download/5.7.6/UpSnap_5.7.6_windows_amd64.zip",
+            "hash": "b2500d4488fc4c938f5de78deaab3c79a810b6d6052dfdf0791f88f5ed7aea75"
         },
         "arm64": {
-            "url": "https://github.com/seriousm4x/UpSnap/releases/download/5.7.5/UpSnap_5.7.5_windows_arm64.zip",
-            "hash": "aceccab31d07ece3e1a67e36ae01f38f8bfd2ebb4d7deb6a13a0776f5b5093f3"
+            "url": "https://github.com/seriousm4x/UpSnap/releases/download/5.7.6/UpSnap_5.7.6_windows_arm64.zip",
+            "hash": "c0b68abf89aa28735bf6794fd58b964a04dcc1af861b7106e1478442376e9874"
         }
     },
     "bin": "upsnap.exe",
