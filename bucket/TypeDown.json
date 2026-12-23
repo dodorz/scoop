@@ -1,12 +1,12 @@
 {
-    "version": "0.1.20",
+    "version": "0.1.21",
     "description": "A native, zero-WebView cross-platform Markdown editor built for calm writing",
     "homepage": "https://typedown.wz.io",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DejavuMoe/TypeDown/releases/download/v0.1.20/TypeDown-0.1.20-windows-x86_64.zip",
-            "hash": "1252f81cab398f3190bbd8538da97ec3d364ee6cdef4537c28263c287d748324",
+            "url": "https://github.com/DejavuMoe/TypeDown/releases/download/v0.1.21/TypeDown-0.1.21-windows-x86_64.zip",
+            "hash": "5c7e95856e77295b352994aaa62ba0d6f65f180142bb1bc3e766de56d65db802",
             "extract_dir": "TypeDown"
         }
     },
