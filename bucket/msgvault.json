@@ -1,16 +1,16 @@
 {
-    "version": "0.28.0",
+    "version": "0.29.0",
     "description": "Archive email and chat for offline search, analytics, and AI queries.",
     "homepage": "https://msgvault.io/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_windows_amd64.zip",
-            "hash": "8202c1ac1a345537d08de09fe2db7859333b2517a59303e773d3044c9628997a"
+            "url": "https://github.com/kenn-io/msgvault/releases/download/v0.29.0/msgvault_0.29.0_windows_amd64.zip",
+            "hash": "d989dc3d45f424d64c3ed018e7ef969e765a58682aba15c18f5f5ebb8f29be4f"
         },
         "arm64": {
-            "url": "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_windows_arm64.zip",
-            "hash": "55a517598fd786e49462432e0676681a1d6012e999fd19038d03cd327a496575"
+            "url": "https://github.com/kenn-io/msgvault/releases/download/v0.29.0/msgvault_0.29.0_windows_arm64.zip",
+            "hash": "af7832edf2886ce3cba6647b8ccd131da79dfb89f6e03426367377b44fb262f4"
         }
     },
     "bin": "msgvault.exe",
