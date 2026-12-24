@@ -69,11 +69,12 @@ jobs:
           Add-Content -Path $env:GITHUB_PATH -Value $shim -Encoding utf8
           scoop --version
 
-      - name: Add extras bucket
+      - name: Add extras and versions buckets
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           scoop bucket add extras
+          scoop bucket add versions
           scoop bucket list
 
       - name: Check shard

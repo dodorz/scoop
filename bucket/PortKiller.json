@@ -3,9 +3,10 @@
     "description": "Cross-platform port management tool: monitor listening ports, kill processes, manage kubectl port forwards and Cloudflare tunnels.",
     "homepage": "https://github.com/productdevbook/port-killer",
     "license": "MIT",
+    "depends": "versions/windowsdesktop-runtime-9.0",
     "notes": [
-        "PortKiller is a framework-dependent .NET 9 build; desktop runtime 9.0 is required and not shipped with Scoop.",
-        "If it fails to start, install the .NET 9 Desktop Runtime from https://dotnet.microsoft.com/download/dotnet/9.0",
+        "PortKiller is a framework-dependent .NET 9 build, so the .NET 9 Desktop Runtime is installed as a dependency.",
+        "Installing the runtime needs an elevated (administrator) Scoop session.",
         "Settings are stored in %LOCALAPPDATA%\\PortKiller."
     ],
     "architecture": {
