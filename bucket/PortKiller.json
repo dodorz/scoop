@@ -4,11 +4,6 @@
     "homepage": "https://github.com/productdevbook/port-killer",
     "license": "MIT",
     "depends": "versions/windowsdesktop-runtime-9.0",
-    "notes": [
-        "PortKiller is a framework-dependent .NET 9 build, so the .NET 9 Desktop Runtime is installed as a dependency.",
-        "Installing the runtime needs an elevated (administrator) Scoop session.",
-        "Settings are stored in %LOCALAPPDATA%\\PortKiller."
-    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-windows-x64.zip",
