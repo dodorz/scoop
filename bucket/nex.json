@@ -1,17 +1,17 @@
 {
-    "version": "0.3.1",
+    "version": "0.4.0",
     "description": "A cross-platform terminal built on Ghostty's terminal engine, with sessions, tabs, splits and Rex-compatible plugins",
     "homepage": "https://huacnlee.github.io/nex/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/huacnlee/nex/releases/download/v0.3.1/Nex-0.3.1-windows-x86_64.zip",
-            "hash": "029112000068504b5964a05243a8cea595d2f66ab038a43174b9fe215be8f388",
+            "url": "https://github.com/huacnlee/nex/releases/download/v0.4.0/Nex-0.4.0-windows-x86_64.zip",
+            "hash": "418814d88d09560477009fc867853a9314f1584e56b36a983c5e496a80356340",
             "extract_dir": "Nex"
         },
         "arm64": {
-            "url": "https://github.com/huacnlee/nex/releases/download/v0.3.1/Nex-0.3.1-windows-aarch64.zip",
-            "hash": "ebd07b8c4887073a20577197d0656667990a22dc735610d7659af997e989e6c9",
+            "url": "https://github.com/huacnlee/nex/releases/download/v0.4.0/Nex-0.4.0-windows-aarch64.zip",
+            "hash": "682227dc3d055a31fb48aae540308c5c891bf9b95af59e8917e48646e565a0bc",
             "extract_dir": "Nex"
         }
     },
