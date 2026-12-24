@@ -50,9 +50,10 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          # Dependencies may live in the extras bucket. The manifests under test
+          # Dependencies may live in the extras or versions buckets. The manifests under test
           # are installed directly from their local .json files.
           scoop bucket add extras
+          scoop bucket add versions
           scoop bucket list
 
       - name: Select manifests
