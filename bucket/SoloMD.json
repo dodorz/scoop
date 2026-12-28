@@ -1,12 +1,12 @@
 {
-    "version": "5.8.0",
+    "version": "5.8.1",
     "description": "SoloMD — a lightweight, cross-platform Markdown + plain text editor. One file. One window. Just write.",
     "homepage": "https://solomd.app/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.8.0/SoloMD_5.8.0_x64_en-US.msi",
-            "hash": "a9abeabc12655f81f9cf76f4c2a5e63c05074b794de7e1815264b44e6e73169c"
+            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.8.1/SoloMD_5.8.1_x64_en-US.msi",
+            "hash": "b0a4b4303593287bff93382472360236c43c4c8f0f7a50c8cce5ecea8a5f07af"
         }
     },
     "extract_dir": "PFiles\\SoloMD",
