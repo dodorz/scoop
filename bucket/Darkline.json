@@ -1,16 +1,16 @@
 {
-    "version": "1.8.1",
+    "version": "1.8.3",
     "description": "A free, native PDF reader and editor with markup, forms, signing, page editing and offline OCR",
     "homepage": "https://anoma.ly/darkline/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.8.1/darkline-1.8.1-windows-x64-portable.exe#/Darkline.exe",
-            "hash": "2b888a27ac6bef376e4fd27664bb09de747301f7c12c30adec99f89e7afd0790"
+            "url": "https://github.com/anomalyco/darkline/releases/download/v1.8.3/darkline-1.8.3-windows-x64-portable.exe#/Darkline.exe",
+            "hash": "67f7c9438cf7c4ed3d9a4e731e997b23258dea5fec80850a9a1f5303014f513b"
         },
         "arm64": {
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.8.1/darkline-1.8.1-windows-arm64-portable.exe#/Darkline.exe",
-            "hash": "414b706734f5d58811e30ac969f63d6b70a86434b2f430aa3ae1af5e193043ea"
+            "url": "https://github.com/anomalyco/darkline/releases/download/v1.8.3/darkline-1.8.3-windows-arm64-portable.exe#/Darkline.exe",
+            "hash": "6f77b2d054c8214db8da6262b5423615d12c1944752baeecb4b361ee5116ffbe"
         }
     },
     "bin": "Darkline.exe",
