@@ -1,12 +1,12 @@
 {
-    "version": "0.1.0-beta.252",
+    "version": "0.1.0-beta.254",
     "description": "The Native Terminal Emulator with a builtin AI Harness",
     "homepage": "https://github.com/nowledge-co/con-terminal",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nowledge-co/con-terminal/releases/download/v0.1.0-beta.252/con-0.1.0-beta.252-windows-x86_64.zip",
-            "hash": "414c334d5dcd471b093cb54477c72234aa265dd0b8ad1e7e9b0a7545777e2953"
+            "url": "https://github.com/nowledge-co/con-terminal/releases/download/v0.1.0-beta.254/con-0.1.0-beta.254-windows-x86_64.zip",
+            "hash": "3373d56a5ec9647937e4aab3eeb3996325042e7cb9e9415c327e87d4a7c45ca1"
         }
     },
     "bin": "con-app.exe",
