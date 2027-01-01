@@ -1,12 +1,12 @@
 {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "description": "Python-free Rust inference server �� OpenAI-API compatible. GGUF + SafeTensors, hot model swap, auto-discovery, single binary.",
     "homepage": "https://github.com/Michael-A-Kuykendall/shimmy",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.exe#/shimmy.exe",
-            "hash": "1621b586e170797c2b593075514da31be7c1886c6ebef43c049e5f07c85e4af9"
+            "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.1/shimmy-windows-x86_64.exe#/shimmy.exe",
+            "hash": "851274760589e7b8f541977808856df27a51181f7a07655e72ce56383968af3d"
         }
     },
     "bin": "shimmy.exe",
