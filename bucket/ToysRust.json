@@ -1,16 +1,16 @@
 {
-    "version": "0.8.1",
+    "version": "0.8.2",
     "description": "A lightweight, drop-in replacement for Microsoft PowerToys, written in Rust: 42 Windows utilities in one tiny process.",
     "homepage": "https://toysrust.iagoestevez.com/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/iagoesteevezz/toysRust/releases/download/v0.8.1/toysrust-0.8.1-x64.exe#/toysrust.exe",
-            "hash": "eb76b3c7d02655393b296d998d7622f69f980939d0030d611258daf31e2d8a4e"
+            "url": "https://github.com/iagoesteevezz/toysRust/releases/download/v0.8.2/toysrust-0.8.2-x64.exe#/toysrust.exe",
+            "hash": "d56a35b9003a854b649253cb4d5aeca295027250f508ef1b567613c1e259e2d8"
         },
         "arm64": {
-            "url": "https://github.com/iagoesteevezz/toysRust/releases/download/v0.8.1/toysrust-0.8.1-arm64.exe#/toysrust.exe",
-            "hash": "0a5f7ae03b13332dabb0b5f7965ee1281ea7f0bfc9a8e0911ee4ee9ebfbc29af"
+            "url": "https://github.com/iagoesteevezz/toysRust/releases/download/v0.8.2/toysrust-0.8.2-arm64.exe#/toysrust.exe",
+            "hash": "4380e0648cfd00972a3347f9a1050769d2fedc62e98ab14be0126a52f6f0e199"
         }
     },
     "bin": "toysrust.exe",
