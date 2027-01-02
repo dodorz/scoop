@@ -1,12 +1,12 @@
 {
-    "version": "0.6.1",
+    "version": "0.7.0",
     "description": "A simple TUI dashboard for monitoring and managing Mihomo via its REST API.",
     "homepage": "https://github.com/potoo0/mihomo-tui",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/potoo0/mihomo-tui/releases/download/v0.6.1/mihomo-tui-Windows-msvc-x86_64.zip",
-            "hash": "4ffede06ef87cdd856af7242ea242c66d2d8bbd2379918495deffee0f4464804"
+            "url": "https://github.com/potoo0/mihomo-tui/releases/download/v0.7.0/mihomo-tui-Windows-msvc-x86_64.zip",
+            "hash": "e32fb5a8b3af181be25ca7abae0b359375feefef04b097c0a241fe1a296f803d"
         }
     },
     "bin": "mihomo-tui.exe",
