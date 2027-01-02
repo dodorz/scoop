@@ -1,13 +1,13 @@
 {
-    "version": "0.9.22",
+    "version": "0.9.24",
     "description": "Open-source desktop AI agent that controls your computer by voice or text using ChatGPT, Gemini, Ollama or Whisper.",
     "homepage": "https://saadkamal.github.io/opensky/",
     "license": "MIT",
     "notes": "Opensky has its own updater; disable it under Settings -> More -> Updates so Scoop manages updates instead.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-win-x64.zip",
-            "hash": "6cd9a0d20e9ad5ea055ad93b422494626b4bfddae2ee10009f45bbc87f37fefb"
+            "url": "https://github.com/saadkamal/opensky/releases/download/v0.9.24/Opensky-0.9.24-win-x64.zip",
+            "hash": "9f370c8e27e83d798a3b31c04a47c2797040e54c6fdff57115413e5199f16d11"
         }
     },
     "bin": "Opensky.exe",
