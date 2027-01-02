@@ -1,17 +1,17 @@
 {
-    "version": "0.3.13",
+    "version": "0.3.14",
     "description": "Lightweight SSH client with a GPUI interface and a CLI for AI agents: jump hosts, SFTP, port forwarding, session recording and audited command execution.",
     "homepage": "https://termlet.dev",
     "license": "AGPL-3.0-or-later",
     "notes": "The portable edition stores its data in 'Termlet/data' next to the executable. The arm64 build is experimental.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/termlet/termlet/releases/download/v0.3.13/termlet-0.3.13-win-x64-portable.zip",
-            "hash": "73d345fae7f977741dd2d246db3315f47ac2c292b0ed4bc04298de97dcd8eec4"
+            "url": "https://github.com/termlet/termlet/releases/download/v0.3.14/termlet-0.3.14-win-x64-portable.zip",
+            "hash": "afc0445974df942466b6e07e672161aef1d48db3d10b792c7e1f72b4f1745035"
         },
         "arm64": {
-            "url": "https://github.com/termlet/termlet/releases/download/v0.3.13/termlet-0.3.13-win-arm64-portable.zip",
-            "hash": "e6b71eb6f031f8380ff3091e85a5a0f5efc6e8a062dc850ecff4504c4d6e997c"
+            "url": "https://github.com/termlet/termlet/releases/download/v0.3.14/termlet-0.3.14-win-arm64-portable.zip",
+            "hash": "cd94325f0945fa4a7ec44361869490a6af2575a21f3e26a821850ffa18e73cb7"
         }
     },
     "bin": [
